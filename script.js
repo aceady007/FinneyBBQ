@@ -15,23 +15,33 @@ menuBtn.addEventListener("click", () => {
 
 /* Background video and music.
    The video loops from 5s, where the TikTok stamp sits outside the desktop crop.
-   The music tries to play as the page opens. If the browser blocks sound, it starts
-   on the visitor's first click, tap or key press. */
+   The music plays as the page opens, in browsers that allow sound. If the browser blocks
+   it, the page stays silent; clicking around never starts it. */
 const video = $(".hero video");
 if (video) {
-  const START = 5, VOLUME = .4, music = $("#music");
-  const GESTURES = ["pointerdown", "pointerup", "touchend", "click", "keydown"];
+  const START = 5, VOLUME = .4, FADE = 5, music = $("#music");
   const rewind = () => { video.currentTime = START; };
   const playVideo = () => video.play().catch(() => {});
-  const playMusic = () => music.play().then(() => GESTURES.forEach(t => removeEventListener(t, playMusic)), () => {});
-  music.volume = VOLUME;
+  const playMusic = () => music.play().catch(() => {});
+  /* Fade in from silence over FADE seconds so the music never startles anyone */
+  let fader;
+  music.volume = 0;
+  music.addEventListener("play", () => {
+    clearInterval(fader);
+    music.volume = 0;
+    const began = Date.now();
+    fader = setInterval(() => {
+      const done = Math.min((Date.now() - began) / (FADE * 1000), 1);
+      music.volume = VOLUME * done * done;
+      if (done === 1) clearInterval(fader);
+    }, 50);
+  });
 
   if (video.readyState >= 1) rewind();
   else video.addEventListener("loadedmetadata", rewind, { once: true });
   video.addEventListener("ended", () => { rewind(); playVideo(); });
   if (!calm) playVideo();
 
-  GESTURES.forEach(t => addEventListener(t, playMusic));
   playMusic();
 
   /* Go quiet when the visitor switches tabs or locks the phone */
