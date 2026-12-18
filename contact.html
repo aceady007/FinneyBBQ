@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book Catering | Finney's BBQ</title>
+<meta name="description" content="Request BBQ catering, drop-off or pickup from Finney's BBQ in East Texas. Call or text (903) 309-8227.">
+<meta property="og:title" content="Book Catering | Finney's BBQ">
+<meta property="og:description" content="Request BBQ catering, drop-off or pickup from Finney's BBQ in East Texas. Call or text (903) 309-8227.">
+<link rel="icon" href="images/web/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html"><img src="images/web/logo.png" alt="">Finney's BBQ</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+    <nav aria-label="Main"><ul class="links" id="links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="story.html">Our Story</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="photos.html">Photos</a></li>
+      <li><a href="schedule.html">Schedule</a></li>
+      <li><a class="btn" href="contact.html" aria-current="page">Book Catering</a></li>
+    </ul></nav>
+  </div>
+</header>
+<main id="main">
+<section class="page-head"><div class="wrap">
+  <h1>Let's talk BBQ</h1>
+  <p class="lede">Tell us about your event and we'll get back to you with a quote. Prices are set to market prices.</p>
+</div></section>
+<section class="sec tight"><div class="wrap contact">
+  <dl class="info">
+    <dt>Call or text</dt><dd class="big"><a href="tel:+19033098227">(903) 309-8227</a></dd>
+    <dt>Email</dt><dd><a href="mailto:finneysbbqllc@gmail.com">finneysbbqllc@gmail.com</a></dd>
+    <dt>Follow us</dt><dd><div class="social"><a href="https://www.facebook.com/profile.php?id=61558454794568" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/finneyjohn" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@finneys.bbq" target="_blank" rel="noopener">TikTok</a></div></dd>
+    <dt>Where we cater</dt><dd>Longview, Kilgore, Tyler, Marshall, Henderson, Nacogdoches and the rest of East Texas</dd>
+    <dt>We take</dt><dd>Cash, Venmo and Cash App</dd>
+    <dt>Pickup orders</dt><dd>Call ahead or use the form and we'll have it ready.</dd>
+  </dl>
+  <form id="request">
+    <div class="row">
+      <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required></div>
+      <div class="field"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" autocomplete="tel" required></div>
+    </div>
+    <div class="row">
+      <div class="field"><label for="event">What event?</label><select id="event" name="event" required>
+        <option value="">Choose one</option><option>Wedding</option><option>Corporate Event</option><option>Graduation Party</option><option>Private Party</option><option>Church Event</option><option>Holiday Order</option><option>Bulk Meat Order</option><option>Pickup Order</option><option>Other</option>
+      </select></div>
+      <div class="field"><label for="people">How many people?</label><input id="people" name="people" type="number" min="1" inputmode="numeric" required></div>
+    </div>
+    <div class="row">
+      <div class="field"><label for="date">Event date</label><input id="date" name="date" type="date" required></div>
+      <div class="field"><label for="time">Event time (optional)</label><input id="time" name="time" type="time"></div>
+    </div>
+    <div class="field" id="where"><label for="location">Location</label><input id="location" name="location" placeholder="Venue or address, and city" required></div>
+    <fieldset><legend>Meats</legend><div class="picks">
+      <label><input type="checkbox" name="meats" value="Pulled Pork"> Pulled Pork</label>
+      <label><input type="checkbox" name="meats" value="Brisket"> Brisket</label>
+      <label><input type="checkbox" name="meats" value="Pork Ribs"> Pork Ribs</label>
+      <label><input type="checkbox" name="meats" value="Sausage"> Sausage</label>
+      <label><input type="checkbox" name="meats" value="Chicken"> Chicken</label>
+      <label><input type="checkbox" name="meats" value="Turkey"> Turkey</label>
+    </div></fieldset>
+    <fieldset><legend>Sides</legend><div class="picks">
+      <label><input type="checkbox" name="sides" value="Potato Salad"> Potato Salad</label>
+      <label><input type="checkbox" name="sides" value="Mac &amp; Cheese"> Mac &amp; Cheese</label>
+      <label><input type="checkbox" name="sides" value="Loaded Mac &amp; Cheese"> Loaded Mac &amp; Cheese</label>
+      <label><input type="checkbox" name="sides" value="BBQ Beans"> BBQ Beans</label>
+      <label><input type="checkbox" name="sides" value="Coleslaw"> Coleslaw</label>
+      <label><input type="checkbox" name="sides" value="Corn on the Cob"> Corn on the Cob</label>
+    </div></fieldset>
+    <fieldset><legend>Full catering, drop-off or pickup?</legend><div class="picks">
+      <label><input required type="radio" name="service" value="Full catering"> Full catering</label>
+      <label><input required type="radio" name="service" value="Drop-off"> Drop-off</label>
+      <label><input required type="radio" name="service" value="Pickup"> Pickup</label>
+    </div></fieldset>
+    <div class="field"><label for="notes">Anything else? (optional)</label><textarea id="notes" name="notes" placeholder="Allergies, setup, serving time"></textarea></div>
+    <div class="btns"><button class="btn" type="submit" value="text">Text My Request</button><button class="btn ghost" type="submit" value="email">Email My Request</button></div>
+    <p class="hint">This opens your text or email app with everything filled in. Press send there to finish.</p>
+    <div class="sent" role="status" hidden>
+      <strong>Almost done: press send in your text or email app.</strong>
+      <p class="hint">If nothing opened, copy this and send it to (903) 309-8227 or finneysbbqllc@gmail.com.</p>
+      <textarea id="summary" readonly aria-label="Your request"></textarea>
+      <button class="btn ghost" id="copy" type="button">Copy Request</button>
+    </div>
+  </form>
+</div></section>
+</main>
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="index.html"><img src="images/web/logo.png" alt="">Finney's BBQ</a>
+    <p>East Texas BBQ catering · <a href="tel:+19033098227">(903) 309-8227</a> · ©&nbsp;<span data-year>2026</span></p>
+    <div class="social"><a href="https://www.facebook.com/profile.php?id=61558454794568" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/finneyjohn" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@finneys.bbq" target="_blank" rel="noopener">TikTok</a></div>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
