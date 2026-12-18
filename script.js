@@ -15,17 +15,15 @@ menuBtn.addEventListener("click", () => {
 
 /* Background video and music.
    The video loops from 5s, where the TikTok stamp sits outside the desktop crop.
-   The music plays as the page opens, in browsers that allow sound. If the browser blocks
-   it, the page stays silent; clicking around never starts it. */
+   The music plays as the page opens, in browsers that allow sound. The corner button
+   pauses it and plays it again; clicking elsewhere never starts it. */
 const video = $(".hero video");
 if (video) {
   const START = 5, VOLUME = .4, FADE = 5, music = $("#music");
   const rewind = () => { video.currentTime = START; };
   const playVideo = () => video.play().catch(() => {});
-  const playMusic = () => music.play().catch(() => {});
   /* Fade in from silence over FADE seconds so the music never startles anyone */
   let fader;
-  music.volume = 0;
   music.addEventListener("play", () => {
     clearInterval(fader);
     music.volume = 0;
@@ -36,19 +34,33 @@ if (video) {
       if (done === 1) clearInterval(fader);
     }, 50);
   });
+  const playMusic = () => music.play().catch(() => {});
+
+  const btn = $(".music-btn");
+  const label = () => { btn.textContent = music.paused ? "Play music" : "Pause music"; };
+  ["play", "pause"].forEach(t => music.addEventListener(t, label));
+  let wanted = true;                           /* false once the visitor presses pause */
+  btn.addEventListener("click", () => {
+    wanted = music.paused;
+    wanted ? playMusic() : music.pause();
+  });
+
+  /* If the browser cuts the music off while the page is still settling, start it again */
+  music.addEventListener("pause", () => {
+    if (wanted && !document.hidden && performance.now() < 8000) setTimeout(() => { if (wanted) playMusic(); }, 250);
+  });
 
   if (video.readyState >= 1) rewind();
   else video.addEventListener("loadedmetadata", rewind, { once: true });
   video.addEventListener("ended", () => { rewind(); playVideo(); });
   if (!calm) playVideo();
 
-  playMusic();
+  if (!document.hidden) playMusic();
 
   /* Go quiet when the visitor switches tabs or locks the phone */
-  let resume = false;
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden) { resume = !music.paused; music.pause(); }
-    else if (resume) playMusic();
+    if (document.hidden) music.pause();
+    else if (wanted) playMusic();
   });
 }
 
