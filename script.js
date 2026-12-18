@@ -13,31 +13,26 @@ menuBtn.addEventListener("click", () => {
   menuBtn.textContent = open ? "Close" : "Menu";
 });
 
-/* Background video and music, run by one button.
+/* Background video and music.
    The video loops from 5s, where the TikTok stamp sits outside the desktop crop.
-   Browsers block sound until the visitor clicks or taps, so the music starts on the first one. */
+   The music tries to play as the page opens. If the browser blocks sound, it starts
+   on the visitor's first click, tap or key press. */
 const video = $(".hero video");
 if (video) {
-  const START = 5, VOLUME = .4, btn = $(".vid-btn"), music = $("#music");
-  const label = () => btn.textContent = !music.paused ? "Pause video & music" : video.paused ? "Play video & music" : "Play music";
+  const START = 5, VOLUME = .4, music = $("#music");
+  const GESTURES = ["pointerdown", "pointerup", "touchend", "click", "keydown"];
   const rewind = () => { video.currentTime = START; };
   const playVideo = () => video.play().catch(() => {});
-  const playMusic = () => music.play().then(unarm, () => {});
-  const firstTouch = e => { if (!btn.contains(e.target)) playMusic(); };
-  const arm = () => ["click", "keydown"].forEach(t => addEventListener(t, firstTouch));
-  const unarm = () => ["click", "keydown"].forEach(t => removeEventListener(t, firstTouch));
+  const playMusic = () => music.play().then(() => GESTURES.forEach(t => removeEventListener(t, playMusic)), () => {});
   music.volume = VOLUME;
 
   if (video.readyState >= 1) rewind();
   else video.addEventListener("loadedmetadata", rewind, { once: true });
   video.addEventListener("ended", () => { rewind(); playVideo(); });
-  [video, music].forEach(m => ["play", "pause"].forEach(t => m.addEventListener(t, label)));
+  if (!calm) playVideo();
 
-  btn.addEventListener("click", () => {
-    unarm();
-    if (music.paused) { playVideo(); playMusic(); }
-    else { video.pause(); music.pause(); }
-  });
+  GESTURES.forEach(t => addEventListener(t, playMusic));
+  playMusic();
 
   /* Go quiet when the visitor switches tabs or locks the phone */
   let resume = false;
@@ -45,9 +40,6 @@ if (video) {
     if (document.hidden) { resume = !music.paused; music.pause(); }
     else if (resume) playMusic();
   });
-
-  if (!calm) { playVideo(); arm(); playMusic(); }
-  label();
 }
 
 /* Moving town strip and sliders: repeat the contents once so the loop has no seam */

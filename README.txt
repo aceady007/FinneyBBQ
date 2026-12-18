@@ -16,6 +16,8 @@ Common changes
   Music volume:       VOLUME in script.js (0.4 = 40%)
   Change the song:    the <audio> line near the end of index.html
   Colors and layout:  styles.css
+  After editing script.js or styles.css, raise the number in ?v=2 in every
+  .html file so visitors get the new version right away.
 
 The catering form opens the visitor's text or email app with the request
 filled in. The visitor presses send there.
