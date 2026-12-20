@@ -87,7 +87,7 @@ h3{font-size:1.7rem}
 /* Truck: the photo fades into the headline */
 .truck{position:relative;background:var(--black)}
 .truck .shot{position:relative}
-.truck img{width:100%;height:clamp(330px,60vw,820px);object-fit:cover;object-position:50% 88%}
+.truck img{width:100%;height:clamp(330px,60vw,900px);object-fit:cover;object-position:50% 36%}
 .truck .shot::after{content:"";position:absolute;inset:auto 0 0;height:34%;background:linear-gradient(rgba(5,1,1,0),var(--black))}
 .truck .wrap{position:relative;margin-top:clamp(-84px,-6vw,-30px);padding-bottom:clamp(48px,6vw,84px)}
 .truck h2{font-size:clamp(3.3rem,10.2vw,8.6rem);line-height:.88}
@@ -203,7 +203,7 @@ footer{border-top:2px solid var(--red);padding:34px 0}
 }
 @media(max-width:720px){
   .truck .row2{flex-direction:column;align-items:flex-start}
-  .truck img{object-position:64% 80%}
+  .truck img{height:100vw;object-position:50% 62%}
   .pork{grid-template-columns:1fr}
   .pork>img{min-height:0;height:88vw}
   .split,.menu,.svc{grid-template-columns:1fr}
