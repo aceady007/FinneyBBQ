@@ -74,6 +74,23 @@ document.querySelectorAll(".strip-in,.glide .track").forEach(row => {
   });
 });
 
+/* Long reviews: "See more" opens the full text. Cards keep the height of the tallest closed one. */
+const sizeCards = () => document.querySelectorAll(".cards .track").forEach(t => {
+  t.style.removeProperty("--card-h");
+  const h = Math.max(...[...t.children].filter(f => !f.classList.contains("open")).map(f => f.offsetHeight));
+  t.style.setProperty("--card-h", h + "px");
+});
+sizeCards();
+addEventListener("resize", sizeCards);
+addEventListener("load", sizeCards);
+document.addEventListener("click", e => {
+  const b = e.target.closest(".more");
+  if (!b) return;
+  const open = b.closest("figure").classList.toggle("open");
+  b.textContent = open ? "See less" : "See more";
+  b.setAttribute("aria-expanded", open);
+});
+
 /* Sliders: one steady glide. Slows to a stop on hover or focus, and can be dragged or swiped. */
 document.querySelectorAll(".glide").forEach(box => {
   const track = $(".track", box);
@@ -96,7 +113,7 @@ document.querySelectorAll(".glide").forEach(box => {
   const tick = now => {
     const dt = Math.min(now - last, 50);
     last = now;
-    const goal = held || dragX !== null || now < resting ? 0 : 1;
+    const goal = held || dragX !== null || now < resting || box.querySelector(".open") ? 0 : 1;
     if (Math.abs(goal - rate) > .002) { rate += (goal - rate) * (1 - Math.exp(-dt / 220)); apply(rate); }
     else if (rate !== goal) { rate = goal; apply(rate); }
     if (Math.abs(slide) > .3) { const d = slide * (1 - Math.exp(-dt / 130)); slide -= d; shift(d); }
@@ -116,7 +133,7 @@ document.querySelectorAll(".glide").forEach(box => {
   });
   let lastMove = 0;
   box.addEventListener("pointerdown", e => {
-    if (e.button) return;
+    if (e.button || e.target.closest(".more")) return;
     dragX = e.clientX; coast = slide = 0; rate = 0; apply(0); lastMove = e.timeStamp;
     box.setPointerCapture(e.pointerId);
   });
